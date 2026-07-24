@@ -39,8 +39,26 @@ def sample_input_features(key, batch_size, num_features):
     # TODO: draw a batch of random input feature vectors from the PRNG key
     return sample_normal_matrix(key, (batch_size, num_features))
 
-# Step 5 - assign_class_labels (not yet solved)
-# TODO: implement
+# Step 5 - assign_class_labels
+def assign_class_labels(inputs, num_classes):
+    # TODO: return an int32 label per row using the first num_classes feature columns.
+    sliced = inputs[:, :num_classes] 
+    labels = jnp.argmax(sliced, axis = 1)
+    return labels.astype(jnp.int32)
+
+    """
+    input = feature matrix(batch_size, num_features)
+    num classes = จน.class
+    to-do list: 
+        take the argmax 
+        over the first num_classes feature columns of each row
+    แปลว่า
+    1.เลือกแค่ num_classes columns แรกของแต่ละ row ออกมาก่อน
+    2. หา argmax ของแต่ละ row
+        (ค่าไหนใหญ่สุด index นั่นคือ label)
+    
+    output = array shape (batch_size,) dtype int32
+    """
 
 # Step 6 - one_hot_encode_labels (not yet solved)
 # TODO: implement
