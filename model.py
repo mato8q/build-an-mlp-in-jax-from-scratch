@@ -60,8 +60,25 @@ def assign_class_labels(inputs, num_classes):
     output = array shape (batch_size,) dtype int32
     """
 
-# Step 6 - one_hot_encode_labels (not yet solved)
-# TODO: implement
+# Step 6 - one_hot_encode_labels
+def one_hot_encode_labels(labels, num_classes):
+    # TODO: Convert a 1-D array of integer class indices into a 2-D one-hot matrix of shape (batch, num_classes).
+    
+    return jax.nn.one_hot(labels, num_classes)
+
+    """
+    labels = jnp.array([0, 2, 1])
+     ^ = 3 rows, num_classes = 3
+    
+    result of [0,2,1]:
+    r0 (label=0) -> [1.0, 0.0, 0.0]
+    r2 (label=2) -> [0.0, 0.0, 1.0]
+    r1 (label=1) -> [0.0, 1.0, 0.0]
+    นี่คือ one-hot encoding 
+    เพราะแต่ละ row มี 1.0 
+    ตรงตำแหน่ง label แล้วที่เหลือเป็น 0.0
+    jax.nn.one_hot(x, num_classes, *, dtype=None, axis=-1, out_sharding=None)
+    """
 
 # Step 7 - init_linear_layer (not yet solved)
 # TODO: implement
